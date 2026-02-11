@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Dashboard</title>
+    <link href="https://fonts.googleapis.com/css2?family=Segoe+UI:wght@400;600&display=swap" rel="stylesheet">
+    <style>
+        body {
+            margin:0;
+            font-family: 'Segoe UI', sans-serif;
+            background: linear-gradient(135deg,#667eea,#764ba2);
+            color:white;
+        }
+        .container {
+            max-width: 1000px;
+            margin: 40px auto;
+            padding: 20px;
+        }
+        h2 {
+            text-align:center;
+            margin-bottom:30px;
+            font-size:36px;
+            animation: fadeIn 1s ease;
+        }
+        form select {
+            padding: 12px 18px;
+            border-radius: 12px;
+            border:none;
+            font-size:16px;
+            cursor:pointer;
+            transition: all 0.3s ease;
+        }
+        form select:hover { transform: scale(1.05); }
+
+        .cards {
+            display: flex;
+            justify-content: space-around;
+            flex-wrap: wrap;
+            margin-bottom:30px;
+            gap:20px;
+        }
+        .card {
+            flex:1 1 250px;
+            background: linear-gradient(135deg,#ff9f43,#ff6b6b);
+            border-radius:20px;
+            padding:30px;
+            text-align:center;
+            box-shadow:0 15px 40px rgba(0,0,0,0.3);
+            transition: all 0.3s ease;
+        }
+        .card:hover {
+            transform: translateY(-10px) scale(1.05);
+            box-shadow:0 25px 50px rgba(0,0,0,0.5);
+        }
+        .card h1 {
+            font-size:40px;
+            margin-top:10px;
+        }
+
+        .graph-box {
+            background:white;
+            color:black;
+            border-radius:15px;
+            padding:20px;
+            box-shadow:0 15px 40px rgba(0,0,0,0.2);
+            margin-bottom:30px;
+            animation: fadeIn 1s ease;
+        }
+        img {
+            width:100%;
+            border-radius:12px;
+        }
+
+        a {
+            display:inline-block;
+            margin-top:20px;
+            padding:12px 25px;
+            background:#ff9f43;
+            color:white;
+            border-radius:12px;
+            text-decoration:none;
+            font-weight:bold;
+            transition: all 0.3s ease;
+        }
+        a:hover {
+            background:#ff6b6b;
+            transform: scale(1.05);
+        }
+
+        @keyframes fadeIn {
+            from {opacity:0; transform: translateY(-20px);}
+            to {opacity:1; transform: translateY(0);}
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h2>📊 Student Dashboard</h2>
+        <form method="POST" action="/">
+            <select name="student" onchange="this.form.submit()">
+                {% for s in students %}
+                <option value="{{ s[0] }}" {% if selected_student==s[0] %}selected{% endif %}>{{ s[1] }}</option>
+                {% endfor %}
+            </select>
+        </form>
+
+        <div class="cards">
+            <div class="card" style="background:#3b6cff;">
+                <p>Predicted Marks (Semester 6)</p>
+                <h1>{{ prediction }}</h1>
+            </div>
+            <div class="card" style="background:{{ color }};">
+                <p>Performance Category</p>
+                <h1>{{ classification }}</h1>
+            </div>
+            <div class="card" style="background:#8e44ad;">
+                <p>Cluster Group</p>
+                <h1>{{ cluster }}</h1>
+            </div>
+        </div>
+
+        <div class="graph-box">
+            <h3>📈 Performance Graph</h3>
+            <img src="{{ url_for('static', filename='graph.png') }}">
+        </div>
+
+        <a href="{{ url_for('clustering') }}">Go to Clustering Page</a>
+        <a href="{{ url_for('home') }}">Back to Home</a>
+    </div>
+</body>
+</html>

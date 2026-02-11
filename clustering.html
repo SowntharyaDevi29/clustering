@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Clustering – 80% Above Performers</title>
+
+<style>
+body{
+    margin:0;
+    height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    font-family:Segoe UI;
+    background:linear-gradient(135deg,#11998e,#38ef7d);
+}
+.card{
+    background:white;
+    width:450px;
+    padding:30px;
+    border-radius:22px;
+    box-shadow:0 20px 45px rgba(0,0,0,0.3);
+    animation:pop 0.8s ease;
+}
+@keyframes pop{
+    from{transform:scale(0.85);opacity:0}
+    to{transform:scale(1);opacity:1}
+}
+h2{
+    margin-top:0;
+    text-align:center;
+    color:#333;
+}
+h4{
+    margin:15px 0 6px;
+    color:#444;
+}
+select{
+    width:100%;
+    padding:12px;
+    border-radius:12px;
+    border:1px solid #ccc;
+    background:#f0fff7;
+    margin-bottom:10px;
+}
+.back{
+    display:block;
+    margin-top:15px;
+    text-align:center;
+    text-decoration:none;
+    color:white;
+    background:#11998e;
+    padding:10px;
+    border-radius:12px;
+    transition:0.3s;
+}
+.back:hover{
+    background:#0e7f6d;
+    transform:translateY(-2px);
+}
+.note{
+    font-size:13px;
+    color:#666;
+    text-align:center;
+    margin-top:10px;
+}
+</style>
+
+</head>
+<body>
+
+<div class="card">
+    <h2>🏆 80% Above Performers</h2>
+
+    <h4>👦 Male Students</h4>
+    <select>
+        <option selected disabled hidden>Click to view names</option>
+        {% for m in male_80 %}
+        <option>{{ m }}</option>
+        {% endfor %}
+    </select>
+
+    <h4>👧 Female Students</h4>
+    <select>
+        <option selected disabled hidden>Click to view names</option>
+        {% for f in female_80 %}
+        <option>{{ f }}</option>
+        {% endfor %}
+    </select>
+
+    <div class="note">
+        Clustering based on average marks (≥ 80%)
+    </div>
+
+    <a href="/" class="back">⬅ Back to Prediction</a>
+</div>
+
+</body>
+</html>

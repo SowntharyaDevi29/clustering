@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Student Performance Prediction</title>
+
+<style>
+body{
+    margin:0;
+    height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    font-family:Segoe UI, sans-serif;
+    background:linear-gradient(135deg,#667eea,#764ba2);
+}
+.container{
+    background:#fff;
+    width:460px;
+    padding:30px;
+    border-radius:22px;
+    box-shadow:0 20px 45px rgba(0,0,0,0.35);
+    animation:zoom 0.8s ease;
+}
+@keyframes zoom{
+    from{transform:scale(0.85);opacity:0}
+    to{transform:scale(1);opacity:1}
+}
+h2{
+    margin-top:0;
+    text-align:center;
+    color:#333;
+}
+select,button{
+    width:100%;
+    padding:12px;
+    margin-top:12px;
+    border-radius:12px;
+    font-size:15px;
+    border:1px solid #ccc;
+}
+select{
+    background:#f0f3ff;
+}
+button{
+    background:#667eea;
+    color:#fff;
+    border:none;
+    cursor:pointer;
+    transition:0.3s;
+}
+button:hover{
+    background:#764ba2;
+    transform:translateY(-2px);
+}
+.result{
+    margin-top:20px;
+    padding:18px;
+    border-radius:16px;
+    background:#f5f7ff;
+    animation:fadeUp 0.8s;
+}
+@keyframes fadeUp{
+    from{opacity:0;transform:translateY(15px)}
+    to{opacity:1;transform:translateY(0)}
+}
+.badge{
+    display:inline-block;
+    padding:6px 14px;
+    border-radius:20px;
+    color:#fff;
+    font-size:14px;
+    margin-top:8px;
+}
+.Excellent{background:#2ecc71;}
+.Good{background:#3498db;}
+.Average{background:#f1c40f;color:#000;}
+.Poor{background:#e67e22;}
+.Fail{background:#e74c3c;}
+img{
+    width:100%;
+    margin-top:15px;
+    border-radius:12px;
+}
+.link{
+    display:block;
+    margin-top:18px;
+    text-align:center;
+    background:#2ecc71;
+    color:white;
+    padding:10px;
+    border-radius:12px;
+    text-decoration:none;
+    transition:0.3s;
+}
+.link:hover{
+    background:#27ae60;
+    transform:translateY(-2px);
+}
+.footer{
+    margin-top:15px;
+    font-size:13px;
+    color:#666;
+    text-align:center;
+}
+</style>
+
+</head>
+<body>
+
+<div class="container">
+
+    <h2>🎓 Student Performance Predictor</h2>
+
+    <!-- STUDENT SELECTION -->
+    <form method="post">
+        <select name="name" required>
+            <option value="" selected disabled hidden>Click to view student names</option>
+            {% for n in names %}
+            <option>{{ n }}</option>
+            {% endfor %}
+        </select>
+
+        <button type="submit">Predict Performance</button>
+    </form>
+
+    <!-- RESULT SECTION -->
+    {% if result %}
+    <div class="result">
+        <h3>Predicted Semester 6 Marks</h3>
+        <h2>{{ result[0] }} / 500</h2>
+
+        <div class="badge {{ result[1] }}">
+            {{ result[1] }}
+        </div>
+
+        <img src="/static/graph.gif" alt="Performance Graph">
+    </div>
+    {% endif %}
+
+    <!-- CLUSTERING PAGE LINK -->
+    <a href="/clustering" class="link">📊 View Clustering Page</a>
+
+    <div class="footer">
+        Linear Regression • Flask • Python
+    </div>
+
+</div>
+
+</body>
+</html>
